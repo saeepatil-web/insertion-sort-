@@ -1,0 +1,138 @@
+CREATE EMPLOYEE USING STRUCTURE AND DISPLAY INFORMATION.
+
+RESEARCH:
+
+1. Hierarchical Databases
+Hierarchical databases organize data in a tree-like structure, where each parent record can have multiple child records. This model works well for scenarios where data follows a predefined hierarchical relationship, where data is arranged in levels or ranks.
+
+For example, in a university, "University" is at the top level, while "Departments" and "Administration" are at lower levels, even though they are distinct entities. This structure can also be viewed as a parent-child relationship, where each parent record can have multiple child records, but a child record can only have one parent. As more data is added, the structure expands like a tree.
+
+2. Network Databases
+A network database builds on the hierarchical model but allows child records to be linked to multiple parent records, creating a web-like structure of interconnected data. This results in a more flexible structure, often referred to as a graph model, where entities can be connected in many different ways
+
+
+3. Object-Oriented Databases
+Object-oriented databases are based on the principles of object-oriented programming (OOP), where data is stored as objects. These objects include attributes (data) and methods (functions), making them easily referenced and manipulated. These databases are designed to handle complex data structures such as multimedia, graphics, and large files.
+
+
+4. Relational Databases
+Relational databases are the most widely used type of database today. They store data in tables, with rows representing records and columns representing attributes of the records. In these databases, every piece of information has a relationship with every other piece of information.
+
+
+
+REFERENCE:
+
+https://www.geeksforgeeks.org/dbms/types-of-databases/
+
+
+
+ANALYSIS:
+Advantages of Databases
+Efficient Data Management: Databases provide a structured framework for organizing and storing data, ensuring efficient data management and retrieval.
+
+
+Data Integrity: With built-in mechanisms such as constraints and validations, databases maintain data integrity and consistency, minimizing errors and inaccuracies.
+Scalability: Many modern databases are designed to scale effortlessly, allowing businesses to accommodate growing data volumes without compromising performance
+Improved Decision Making: By providing timely access to accurate and relevant data, databases empower organizations to make informed decisions and gain valuable insights.
+Data Security: Databases offer robust security features, including access controls and encryption, to protect sensitive information from unauthorized access and breaches.
+Disadvantages of Databases
+Complexity: Setting up and maintaining databases can be complex and resource-intensive, requiring specialized knowledge and skills.
+Cost: Implementing and managing databases, especially enterprise-grade solutions, can incur significant costs in terms of licensing, infrastructure, and maintenance.
+Single Point of Failure: In centralized database architectures, a failure in the database system can disrupt operations and lead to downtime.
+Data Redundancy: Databases may suffer from data redundancy, where the same information is stored in multiple locations, leading to inefficiencies and inconsistencies.
+
+
+
+
+IDEATE:
+A simple and clear C program that uses a structure to store runs and the number of balls required by the players to score the runs , then sorts the players using insertion sort, and finally displays the sorted result.
+
+
+
+
+Consider an array [5, 2, 8, 1, 9].
+Pass 1: [5]is sorted. Pick 2. Compare 2 with 5. Since 2 < 5, shift 5 to the right. Insert 2. Array becomes [2, 5, 8, 1, 9].
+Pass 2: [2, 5]is sorted. Pick 8. Compare 8 with 5. Since 8 > 5, 8 is already in the correct position relative to [2, 5]. Array remains [2, 5, 8, 1, 9].
+Pass 3: [2, 5, 8]is sorted. Pick 1. Compare 1 with 8, then 5, then 2. Shift 8, 5, and 2 to the right. Insert 1. Array becomes [1, 2, 5, 8, 9].
+Pass 4: [1, 2, 5, 8]is sorted. Pick 9. Compare 9 with 8. Since 9 > 8, 9 is already in the correct position. Array remains [1, 2, 5, 8, 9].
+
+
+BUILD:
+
+#include<stdio.h>
+struct cricketer
+{
+    int runs,ball_no;
+    char name[25];
+};
+
+int main(void){
+
+
+    struct cricketer player[100], t;
+    int i, j, n;
+    printf("\nEnter the no of cricket players:");
+    scanf("%d",&n);
+    printf("Enter player info as name, runs scored and number of balls required to score the runs \n");
+   for (int i = 0; i < n; i++) {
+        printf("\nEnter details for player %d:\n", i + 1);
+        printf("Name: ");
+        scanf("%s",&player[i].name);
+        printf("Runs: ");
+        scanf("%d", &player[i].runs);
+        printf("Balls: ");
+        scanf("%d", &player[i].ball_no);
+    }
+
+        
+    for(i=0;i<n;i++)
+    {
+        for(j=0;j<n-1;j++)
+        {
+            if(player[j].runs>player[j+1].runs)
+            {
+                t=player[j];
+                player[j]=player[j+1];
+                player[j+1]=t;
+            }
+        }
+    }
+    
+    printf("\nCricketer info in terms of runs scored from lowest to highest\n");
+    printf("\nNAME\t\t\t\tRUNS_SCORED\n");
+    printf("-------------------------------------------------------------------------------\n");
+
+
+    for(i=0;i<n;i++)
+    {
+        printf("%s\t\t\t%d\t\t\t%d\n",player[i].name,player[i].runs,player[i].ball_no);
+    }
+}
+TEST:
+Enter the no of cricket players:3
+Enter player info as name, runs scored and number of balls required to score the runs 
+
+Enter details for player 1:
+Name: abc
+Runs: 50
+Balls: 2
+
+Enter details for player 2:
+Name: cdb
+Runs: 40
+Balls: 12
+
+Enter details for player 3:
+Name: zxy
+Runs: 70
+Balls: 90
+
+Cricketer info in terms of runs scored from lowest to highest
+
+NAME				RUNS_SCORED
+-------------------------------------------------------------------------------
+cdb			40			12
+abc			50			2
+zxy			70			90
+
+
